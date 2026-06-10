@@ -1,0 +1,51 @@
+name: 💡 Feature request
+description: Suggest a new feature or an improvement to an existing one.
+title: "[Feature]: "
+labels: ["type: feature", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Xermius better? Tell us about the problem first — the best solutions start from a clear need.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched [existing issues](https://github.com/Xermius/feedback/issues?q=is%3Aissue) and this isn't already requested.
+          required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Where should this live?
+      options:
+        - Desktop (Windows / macOS / Linux)
+        - Mobile (iOS / Android)
+        - Web (xermius.com)
+        - CLI / SSH Backend
+        - All platforms
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use-case
+      description: What are you trying to do, and what's getting in the way today?
+      placeholder: I'm always frustrated when…
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds you use today, or other approaches you thought about?
+    validations:
+      required: false

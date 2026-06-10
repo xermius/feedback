@@ -1,0 +1,79 @@
+name: 🐞 Bug report
+description: Report something broken, crashing, or behaving incorrectly in Xermius.
+title: "[Bug]: "
+labels: ["type: bug", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much as you can — details help us reproduce and fix it faster.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched [existing issues](https://github.com/Xermius/feedback/issues?q=is%3Aissue) and this isn't a duplicate.
+          required: true
+        - label: I removed any passwords, private keys, tokens, or other secrets from the logs and screenshots below.
+          required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Which app is affected?
+      options:
+        - Desktop (Windows / macOS / Linux)
+        - Mobile (iOS / Android)
+        - Web (xermius.com)
+        - CLI / SSH Backend
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Found in Settings → About (or `--version` for CLI).
+      placeholder: e.g. 1.1.23
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / Device
+      description: Operating system and version, or device model.
+      placeholder: e.g. macOS 15.5 · Windows 11 · iPhone 15 (iOS 18) · Pixel 8 (Android 15)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+      placeholder: |
+        1. Open '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs & screenshots
+      description: Paste relevant logs or drag screenshots here. Remember to redact secrets.
+      render: shell
+    validations:
+      required: false
